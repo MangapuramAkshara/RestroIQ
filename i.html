@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RestroIQ Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#4f7cff,#2b3cff);
+  overflow:hidden;
+  color:white;
+}
+
+/* center card */
+.container{
+  width:420px;
+  margin:auto;
+  margin-top:5%;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+  animation:fade 0.5s ease;
+}
+
+@keyframes fade{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+h2{text-align:center}
+
+/* inputs */
+input, select{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  outline:none;
+}
+
+/* buttons */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#1dd1a1;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* pages */
+.page{display:none}
+.active{display:block}
+
+/* dashboard */
+.card{
+  background:rgba(0,0,0,0.2);
+  padding:15px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+iframe{
+  width:100%;
+  height:200px;
+  border-radius:10px;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="container page active">
+  <h2>Login</h2>
+  <input id="logEmail" placeholder="Email">
+  <input id="logPass" type="password" placeholder="Password">
+  <button onclick="goSignup()">Create Account</button>
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="container page">
+  <h2>Signup</h2>
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+
+  <select id="role">
+    <option value="">Select Role</option>
+    <option value="user">User</option>
+    <option value="owner">Restaurant Owner</option>
+  </select>
+
+  <button onclick="register()">Signup</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="container page">
+  <h2>Food Dashboard 🍽️</h2>
+
+  <div id="userPanel">
+    <input id="food" placeholder="What do you want? (Lunch/Dinner/Snacks)">
+    <input id="budget" placeholder="Budget (₹)">
+    <input id="members" placeholder="No. of Members">
+
+    <button onclick="suggestFood()">Suggest Restaurants</button>
+
+    <div class="card" id="result"></div>
+
+    <h3>Nearby Restaurants</h3>
+    <iframe 
+      src="https://www.google.com/maps?q=restaurants+near+me&output=embed">
+    </iframe>
+  </div>
+
+  <div id="ownerPanel" style="display:none">
+    <h3>Owner Dashboard</h3>
+    <p>Manage your restaurant listings (demo)</p>
+  </div>
+
+</div>
+
+<script>
+let userRole="";
+
+/* NAVIGATION */
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function goSignup(){ show("signup"); }
+
+/* SIGNUP */
+function register(){
+  userRole = document.getElementById("role").value;
+
+  if(userRole===""){
+    alert("Select role");
+    return;
+  }
+
+  show("dashboard");
+
+  if(userRole==="owner"){
+    document.getElementById("userPanel").style.display="none";
+    document.getElementById("ownerPanel").style.display="block";
+  }
+}
+
+/* LOGIN */
+function login(){
+  show("dashboard");
+}
+
+/* FOOD SUGGESTION AI LOGIC (simple demo) */
+function suggestFood(){
+  let food = document.getElementById("food").value.toLowerCase();
+  let budget = document.getElementById("budget").value;
+  let members = document.getElementById("members").value;
+
+  let suggestions = [];
+
+  if(food.includes("snack")){
+    suggestions=["McDonald's","KFC","Street Food Corner"];
+  }
+  else if(food.includes("lunch")){
+    suggestions=["Hotel Empire","A2B Restaurant","Udupi Hotel"];
+  }
+  else{
+    suggestions=["Pizza Hut","Dominos","Local Family Restaurant"];
+  }
+
+  document.getElementById("result").innerHTML = `
+    <b>Budget:</b> ₹${budget}<br>
+    <b>Members:</b> ${members}<br><br>
+    <b>Suggested Restaurants:</b><br>
+    ${suggestions.map(s=>"🍴 "+s).join("<br>")}
+  `;
+}
+</script>
+
+</body>
+</html>

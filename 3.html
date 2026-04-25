@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RestroIQ AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#4f5d3a,#6b705c);
+  color:#e6d5a3;
+  overflow-x:hidden;
+}
+
+/* LOGO */
+.logo-text{
+  text-align:center;
+  font-size:36px;
+  font-weight:bold;
+  margin:20px auto;
+  color:#e6d5a3;
+  border:4px solid #e6d5a3;
+  width:160px;
+  height:160px;
+  line-height:160px;
+  border-radius:50%;
+  font-family:'Brush Script MT', cursive;
+  box-shadow:0 15px 40px rgba(0,0,0,0.5);
+  background:rgba(0,0,0,0.2);
+}
+
+/* AI */
+.ai{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:140px;
+  display:none;
+  z-index:999;
+}
+
+.ai-text{
+  position:fixed;
+  bottom:170px;
+  right:20px;
+  background:rgba(0,0,0,0.7);
+  padding:10px 15px;
+  border-radius:20px;
+  font-size:13px;
+  display:none;
+  z-index:999;
+  animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* CARD */
+.container{
+  width:420px;
+  margin:auto;
+  margin-top:3%;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  padding:25px;
+  border-radius:15px;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  outline:none;
+}
+
+input::placeholder{
+  color:#f5f5dc;
+}
+
+input:focus{
+  background:rgba(255,255,255,0.25);
+  box-shadow:0 0 5px #e6d5a3;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#a5a58d;
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#b7b7a4;
+}
+
+/* PAGES */
+.page{display:none}
+.active{display:block}
+
+/* CARD */
+.card{
+  background:rgba(0,0,0,0.3);
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+/* MAP */
+iframe{
+  width:100%;
+  height:200px;
+  border-radius:10px;
+  border:none;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AI -->
+<lottie-player id="aiAnim" class="ai"
+src="https://assets7.lottiefiles.com/packages/lf20_tfb3estd.json"
+background="transparent" speed="1" loop autoplay>
+</lottie-player>
+
+<div id="aiText" class="ai-text">Hey 👋 Welcome to RestroIQ!</div>
+
+<!-- LOGIN -->
+<div id="login" class="container page active">
+  <div class="logo-text">RestroIQ</div>
+  <h2>Login</h2>
+  <input placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button onclick="show('signup')">Create Account</button>
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="container page">
+  <div class="logo-text">RestroIQ</div>
+  <h2>Signup</h2>
+  <input placeholder="Name">
+  <input placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button onclick="register()">Signup</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="container page">
+  <h2>🍽️ Food Dashboard</h2>
+
+  <input id="food" placeholder="Lunch / Dinner / Snacks">
+  <input id="budget" placeholder="Budget ₹">
+  <input id="members" placeholder="Members">
+
+  <button onclick="suggestFood()">Suggest Restaurants</button>
+
+  <div class="card" id="result"></div>
+
+  <h3>📍 Nearby Restaurants</h3>
+  <iframe src="https://www.google.com/maps?q=restaurants+near+me&output=embed"></iframe>
+</div>
+
+<!-- LOTTIE -->
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<script>
+
+/* NAVIGATION */
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  // hide AI
+  aiAnim.style.display="none";
+  aiText.style.display="none";
+}
+
+/* SIGNUP */
+function register(){
+  show("dashboard");
+  setup();
+}
+
+/* LOGIN */
+function login(){
+  show("dashboard");
+  setup();
+}
+
+/* SHOW AI ONLY IN DASHBOARD */
+function setup(){
+  aiAnim.style.display="block";
+  aiText.style.display="block";
+}
+
+/* FOOD AI */
+function suggestFood(){
+  let food=document.getElementById("food").value.toLowerCase();
+
+  let list = food.includes("snack")
+    ? ["KFC","Street Food"]
+    : food.includes("lunch")
+    ? ["A2B","Udupi"]
+    : ["Dominos","Pizza Hut"];
+
+  result.innerHTML = list.map(x=>"🍴 "+x).join("<br>");
+}
+
+</script>
+
+</body>
+</html>

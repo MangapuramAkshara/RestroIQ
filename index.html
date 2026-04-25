@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Animated Login Form Pro</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#4f7cff,#2b3cff);
+  overflow:hidden;
+}
+
+/* floating blobs */
+.blob{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-40px)}
+  100%{transform:translateY(0)}
+}
+
+/* main card */
+.container{
+  width:900px;
+  height:520px;
+  display:flex;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+}
+
+/* left 3D */
+.left{
+  flex:1;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* canvas for 3D */
+#scene{
+  width:100%;
+  height:100%;
+}
+
+/* right form */
+.right{
+  flex:1;
+  padding:40px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+p{
+  text-align:center;
+  font-size:12px;
+  opacity:0.8;
+}
+
+/* form steps */
+.step{
+  display:none;
+  flex-direction:column;
+  margin-top:20px;
+  animation: slide 0.5s ease;
+}
+
+.step.active{
+  display:flex;
+}
+
+@keyframes slide{
+  from{transform:translateX(40px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+
+input{
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  outline:none;
+}
+
+button{
+  padding:12px;
+  margin-top:15px;
+  border:none;
+  border-radius:8px;
+  background:#1dd1a1;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:#10ac84;
+}
+
+/* step indicator */
+.steps{
+  display:flex;
+  justify-content:center;
+  margin-top:15px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  margin:0 5px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+}
+
+.dot.active{
+  background:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating blobs -->
+<div class="blob" style="width:120px;height:120px;top:10%;left:10%"></div>
+<div class="blob" style="width:80px;height:80px;top:70%;left:20%"></div>
+<div class="blob" style="width:150px;height:150px;top:50%;left:80%"></div>
+
+<div class="container">
+
+  <!-- LEFT 3D -->
+  <div class="left">
+    <canvas id="scene"></canvas>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="right">
+    <h2>Register Now</h2>
+    <p>Secure your webinar spot</p>
+
+    <div class="steps">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step active">
+      <input type="text" placeholder="Your Name">
+      <button onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <input type="text" placeholder="Surname">
+      <button onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <input type="email" placeholder="Email Address">
+      <button onclick="alert('Registered Successfully!')">Submit</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/* STEP FORM */
+let current = 0;
+const steps = document.querySelectorAll(".step");
+const dots = document.querySelectorAll(".dot");
+
+function nextStep(){
+  steps[current].classList.remove("active");
+  dots[current].classList.remove("active");
+
+  current++;
+  if(current >= steps.length) current = steps.length-1;
+
+  steps[current].classList.add("active");
+  dots[current].classList.add("active");
+}
+
+/* 3D SCENE */
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.getElementById("scene"),
+  alpha:true
+});
+
+renderer.setSize(450, 500);
+
+const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+const material = new THREE.MeshNormalMaterial();
+const torus = new THREE.Mesh(geometry, material);
+
+scene.add(torus);
+camera.position.z = 40;
+
+function animate(){
+  requestAnimationFrame(animate);
+  torus.rotation.x += 0.01;
+  torus.rotation.y += 0.02;
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+
+</body>
+</html>
